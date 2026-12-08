@@ -60,4 +60,9 @@ g.forEach((b,j)=>{if(j===d.a[k])b.classList.add('ok');else if(j===v)b.classList.
 if(S.t.filter(x=>x!==undefined).length===4){const c=d.a.filter((x,i)=>x===S.t[i]).length;if(c<4&&!S.wrong.includes(d.id))S.wrong.push(d.id);
 $('#fb').innerHTML=`<p>${c===4?'🐰 Đúng cả 4 ý, giỏi quá!':'🥕 Bạn đúng '+c+'/4 ý.'}</p>${nxBtn()}`;$('#nx').onclick=next}}
 function end(){const p=Math.round(S.score/S.max*100);
-app.innerHTML=`<div class="card"><div class="big">${p>=80?'🐰✨':p>=50?'🐰':'🐇💦'}</div><div class="big">${S.score}/${S.max}</div><p style="text-align:center">${p>=80?'Xuất sắc! 🎉':p>=50?'Khá tốt, cố thêm chút nữa!':'Cần 
+app.innerHTML=`<div class="card"><div class="big">${p>=80?'🐰✨':p>=50?'🐰':'🐇💦'}</div><div class="big">${S.score}/${S.max}</div><p style="text-align:center">${p>=80?'Xuất sắc! 🎉':p>=50?'Khá tốt, cố thêm chút nữa!':'Cần ôn lại nhé 💪'}</p>
+${S.wrong.length?`<button class="btn" id="rt">Làm lại ${S.wrong.length} câu sai</button>`:'<p style="text-align:center">Không có câu nào sai!</p>'}<button class="btn alt" id="mn">Về menu</button></div>`;
+try{localStorage.removeItem(K)}catch(e){}
+const w=S.wrong.slice();if(w.length)$('#rt').onclick=()=>start(shuffle(w),true);$('#mn').onclick=menu}
+menu();
+</script></body></html>
